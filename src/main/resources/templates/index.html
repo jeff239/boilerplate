@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Boilerplate Spring Boot</title>
+    <style>
+        body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+        code { background: #f2f2f2; padding: 2px 4px; border-radius: 4px; }
+        .section { margin: 1rem 0; }
+        .hint { color: #555; }
+    </style>
+</head>
+<body>
+<h1 th:text="${title}">Bienvenue dans votre boilerplate Spring Boot</h1>
+<p th:text="${message}">Ce template utilise Thymeleaf.</p>
+
+<div class="section">
+    <h2>API REST</h2>
+    <ul>
+        <li>GET <code>/api/hello?name=Junie</code></li>
+        <li>GET <code>/api/users</code></li>
+        <li>POST <code>/api/users</code> body: <code>{"name":"Alice","email":"alice@example.com"}</code></li>
+        <li>POST <code>/api/jwt</code> body: <code>{"subject":"mon-sujet"}</code></li>
+        <li>POST <code>/api/jwt/validate</code> body: <code>{"token":"..."}</code></li>
+        <li>POST <code>/api/mail</code> body: <code>{"to":"dest@exemple.com","subject":"Sujet","text":"Contenu"}</code></li>
+    </ul>
+    <p class="hint">Astuce: utilisez curl ou Postman pour tester les endpoints.</p>
+</div>
+
+<div class="section">
+    <h2>Dépendances utilisées</h2>
+    <ul>
+        <li>spring-boot-starter-web (REST + MVC)</li>
+        <li>spring-boot-starter-thymeleaf (templates serveur)</li>
+        <li>spring-boot-starter-data-jpa (JPA/Hibernate) — non requis si DB absente</li>
+        <li>spring-boot-starter-mail (envoi mail, simulé si non configuré)</li>
+        <li>spring-boot-starter-logging (Logback, via @Slf4j)</li>
+        <li>jjwt (génération/validation de tokens JWT)</li>
+        <li>lombok (@Slf4j, @RequiredArgsConstructor, @Data, ...)</li>
+    </ul>
+</div>
+
+<div class="section hint">
+    <p>Voir src/main/resources/application.properties pour les commentaires de configuration.</p>
+</div>
+</body>
+</html>

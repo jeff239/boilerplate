@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique de commandes</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .header { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+        .order { margin: 4px 0; }
+    </style>
+</head>
+<body>
+<div class="header">Bonjour <span th:text="${customerName}">Client</span>,</div>
+<p>Veuillez trouver ci-dessous votre historique de commandes, et en pièce jointe une version PDF.</p>
+<div th:if="${orders}">
+    <div th:each="o : ${orders}" class="order">- <span th:text="${o}">Commande</span></div>
+</div>
+<p>Merci pour votre confiance.</p>
+</body>
+</html>
